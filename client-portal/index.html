@@ -51,6 +51,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .demo-bar button{background:none;border:0;color:#c4b8ff;text-decoration:underline;cursor:pointer;padding:0 0 0 8px;font-size:13px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:20px;color:inherit;text-decoration:none}
 .logo svg{width:30px;height:30px}
+#cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 12px 40px rgba(6,8,32,.45);z-index:60;font-size:14px}
+#cookie p{flex:1;min-width:240px;color:#c4b8ff}#cookie b{color:#fff}#cookie a{color:#fff}
+.ck-btns{display:flex;gap:8px;flex-wrap:wrap}
+#privacy{position:fixed;inset:0;background:rgba(6,8,32,.6);display:grid;place-items:center;padding:16px;z-index:70;overflow:auto}
+.pv-card{background:#fff;border-radius:16px;padding:26px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.pv-card h2{font-size:22px;margin-bottom:4px}.pv-card h3{font-size:15px;margin:16px 0 4px}.pv-card p{color:#3A3D6B;font-size:14.5px}
+.note{font-size:13px;color:var(--muted)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -125,7 +132,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <footer class="foot" id="contact"><div class="wrap row">
   <div><a class="logo" href="#" data-act="goLanding" style="color:#fff">Gift Tech</a><p style="margin-top:8px;max-width:320px">Web design, hosting and digital services for small businesses and organisations in South Africa.</p></div>
   <div><h4>Contact</h4><p>Email: malapanem7@gmail.com</p><p>Phone / WhatsApp: 062 091 2925</p></div>
-  <div><h4>Clients</h4><p>Accounts are created by Gift Tech by invitation.</p><p><a href="#" data-act="goLogin">Go to client login</a></p></div>
+  <div><h4>Clients</h4><p>Accounts are created by Gift Tech by invitation.</p><p><a href="#" data-act="goLogin">Go to client login</a></p><p><a href="#" data-act="privacy">Privacy and cookies</a></p></div>
 </div></footer>
 </section>
 
@@ -144,6 +151,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fld label{font-weight:700;font-size:14px}
 .fld input,.fld select,.fld textarea{border:1px solid #CFCCE6;border-radius:10px;padding:11px 12px;background:#fff;width:100%}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);outline:3px solid #DDD8FF}
+.pw{position:relative}.pw input{padding-right:74px}
+.pwb{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;padding:8px 10px;border-radius:8px;font-size:14px}
+.pwb:hover{background:var(--soft)}
 .err{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
 .demo-box{background:#fff;border:1px dashed #c4b8ff;border-radius:18px;padding:20px}
 .demo-box h3{font-size:16px;margin-bottom:6px}
@@ -165,18 +175,18 @@ button,input,select,textarea{font:inherit;color:inherit}
       </div>
       <form id="f-in" autocomplete="off">
         <div class="fld"><label for="li-email">Email</label><input id="li-email" type="email" placeholder="you@business.co.za" required></div>
-        <div class="fld"><label for="li-pass">Password</label><input id="li-pass" type="password" required></div>
+        <div class="fld"><label for="li-pass">Password</label><div class="pw"><input id="li-pass" type="password" required><button class="pwb" type="button" data-act="togglePw" data-for="li-pass" aria-label="Show password" aria-pressed="false">Show</button></div></div>
         <div class="err" id="li-err" hidden></div>
         <button class="btn primary" style="width:100%" type="submit">Sign in</button>
       </form>
       <form id="f-inv" hidden autocomplete="off">
         <div class="fld"><label for="iv-code">Invite code</label><input id="iv-code" placeholder="GT-XXXX" required></div>
-        <div class="fld"><label for="iv-pass">Choose a password</label><input id="iv-pass" type="password" minlength="6" required></div>
-        <div class="fld"><label for="iv-pass2">Repeat password</label><input id="iv-pass2" type="password" minlength="6" required></div>
+        <div class="fld"><label for="iv-pass">Choose a password</label><div class="pw"><input id="iv-pass" type="password" minlength="6" required><button class="pwb" type="button" data-act="togglePw" data-for="iv-pass" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+        <div class="fld"><label for="iv-pass2">Repeat password</label><div class="pw"><input id="iv-pass2" type="password" minlength="6" required><button class="pwb" type="button" data-act="togglePw" data-for="iv-pass2" aria-label="Show password" aria-pressed="false">Show</button></div></div>
         <div class="err" id="iv-err" hidden></div>
         <button class="btn primary" style="width:100%" type="submit">Activate my account</button>
       </form>
-      <p style="font-size:13px;color:var(--muted);margin-top:16px">There is no public sign-up. Gift Tech creates your account and sends you an invite code.</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:16px"><a href="#" data-act="privacy">Privacy and cookies</a><br>There is no public sign-up. Gift Tech creates your account and sends you an invite code.</p>
     </div>
     <aside class="demo-box">
       <h3>Try the demo</h3>
@@ -314,13 +324,27 @@ button,input,select,textarea{font:inherit;color:inherit}
 <main class="page"><div class="wrap" id="a-body"></div></main>
 </section>
 
+<div id="cookie" role="region" aria-label="Cookie notice" hidden>
+  <p><b>Cookies.</b> We use essential cookies to keep you signed in. With your OK we also use analytics cookies to improve the portal. <a href="#" data-act="privacy">Read more</a></p>
+  <div class="ck-btns"><button class="btn onDark sm" type="button" data-act="cookieEss">Essential only</button><button class="btn coral sm" type="button" data-act="cookieAll">Accept all</button></div>
+</div>
+<div id="privacy" hidden role="dialog" aria-modal="true" aria-labelledby="pv-h"><div class="pv-card">
+  <h2 id="pv-h">Privacy and cookies</h2>
+  <p class="note">Sample wording for this demo. Have it checked before the live version.</p>
+  <h3>What we keep</h3><p>Your name, email address, business name, project details and the files you upload.</p>
+  <h3>Why</h3><p>To run your client portal and build, host and support your website.</p>
+  <h3>Who can see it</h3><p>Only you and Gift Tech. Each client sees their own project only.</p>
+  <h3>Cookies</h3><p>Essential cookies keep you signed in. Analytics cookies are used only if you accept them.</p>
+  <h3>Your rights (POPIA)</h3><p>You can ask to see, correct or delete your information. Email malapanem7@gmail.com or call 062 091 2925.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn primary" type="button" data-act="closePrivacy">Close</button><button class="btn" type="button" data-act="cookieOpen">Change cookie choice</button></div>
+</div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 'use strict';
-var KEY='gifttech-portal-demo-v2';
+var KEY='gifttech-portal-demo-v4';
 var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var MS_LABELS=['Planning','Design','Development','Content added','Testing','Launch'];
 var MS_HELP=['Goals, pages and sitemap agreed','Look and feel designed and approved','Pages built and working','Your text and photos placed on the site','Phones, speed and forms checked','Site goes live on your domain'];
@@ -367,7 +391,7 @@ function msgsFor(id){return db.messages.filter(function(m){return m.to==='all'||
 
 /* ---------- view switching ---------- */
 function show(v){
-  st.view=v;
+  st.view=v;resetPw();
   ['landing','login','client','admin'].forEach(function(n){$('#v-'+n).hidden=(n!==v)});
   window.scrollTo(0,0);
   if(v==='landing')startHero();else stopHero();
@@ -673,6 +697,19 @@ function startHero(){
 }
 function stopHero(){hero.run=false;cancelAnimationFrame(hero.raf)}
 document.addEventListener('visibilitychange',function(){if(document.hidden)stopHero();else if(st.view==='landing')startHero()});
+
+/* ---------- password toggle, cookies, privacy ---------- */
+function resetPw(){document.querySelectorAll('.pw input').forEach(function(i){i.type='password'});document.querySelectorAll('.pwb').forEach(function(b){b.textContent='Show';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Show password')})}
+A.togglePw=function(el){var i=document.getElementById(el.dataset.for);var showing=i.type==='text';i.type=showing?'password':'text';el.textContent=showing?'Show':'Hide';el.setAttribute('aria-pressed',String(!showing));el.setAttribute('aria-label',showing?'Show password':'Hide password')};
+var CK='gifttech-cookie-choice';
+function cookieChoice(v){try{localStorage.setItem(CK,v)}catch(e){}$('#cookie').hidden=true;toast(v==='all'?'Saved: essential and analytics cookies':'Saved: essential cookies only')}
+A.cookieAll=function(){cookieChoice('all')};
+A.cookieEss=function(){cookieChoice('essential')};
+A.cookieOpen=function(){$('#privacy').hidden=true;$('#cookie').hidden=false};
+A.privacy=function(){$('#privacy').hidden=false};
+A.closePrivacy=function(){$('#privacy').hidden=true};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#privacy').hidden=true});
+(function(){var v=null;try{v=localStorage.getItem(CK)}catch(e){}$('#cookie').hidden=!!v})();
 
 /* ---------- start ---------- */
 function start(d){
